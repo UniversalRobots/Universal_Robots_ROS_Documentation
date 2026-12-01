@@ -16,7 +16,7 @@ SUBREPOS=(
   doc/ur_rtde_ros2_publisher
 )
 
-DISTROS=(jazzy kilted rolling)
+DISTROS=(jazzy rolling)
 REDIRECT_TARGET="${DOCUMENTATION_ROOT_REDIRECT:-rolling}"
 
 # Relative URL from _build/html/<relpath> to _build/html/<target>/<relpath>

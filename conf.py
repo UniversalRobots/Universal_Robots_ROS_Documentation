@@ -59,14 +59,13 @@ source_suffix = '.rst'
 master_doc = "index"
 numfig = True
 
-# ROS 2 distribution for this HTML build: humble | jazzy | kilted | rolling
+# ROS 2 distribution for this HTML build: humble | jazzy | rolling
 # Set by scripts/build_docs.sh (or export ROS_DISTRO=... before sphinx-build).
 ros_distro = os.environ.get("ROS_DISTRO", "rolling").lower()
 
 _distro_meta = {
     # "humble": ("Humble", "Humble Hawksbill"),
     "jazzy": ("Jazzy", "Jazzy Jalisco"),
-    "kilted": ("Kilted", "Kilted Kaiju"),
     "rolling": ("Rolling", "Rolling Ridley"),
 }
 if ros_distro not in _distro_meta:
@@ -83,7 +82,6 @@ repos_file_branch = os.environ.get("DOCUMENTATION_GIT_BRANCH", "main")
 _DOCUMENTATION_VERSION_SLUGS = (
     # ("humble", "Humble"),
     ("jazzy", "Jazzy"),
-    ("kilted", "Kilted"),
     ("rolling", "Rolling"),
 )
 
