@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Build Sphinx HTML for one or all ROS 2 distributions. Each distro uses the
-# matching *.repos file (branch pins per subrepository) and writes to
-# _build/html/<distro>/.
+# Build Sphinx HTML for ROS 2 distributions. Each distro uses the matching
+# *.repos file (branch pins per subrepository) and writes to _build/html/<distro>/.
+#
+# Distributions are split into two groups:
+#   current  — actively supported (Jazzy, Lyrical, Rolling)
+#   eol      — end of life, still published (Kilted)
+#
+# With no arguments, both groups are built and version-less pages at the HTML
+# root redirect to DOCUMENTATION_ROOT_REDIRECT (default: rolling).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,8 +22,25 @@ SUBREPOS=(
   doc/ur_rtde_ros2_publisher
 )
 
-DISTROS=(jazzy rolling)
+# humble.repos exists, but Humble documentation is not published.
+CURRENT_DISTROS=(jazzy lyrical rolling)
+EOL_DISTROS=(kilted)
 REDIRECT_TARGET="${DOCUMENTATION_ROOT_REDIRECT:-rolling}"
+
+usage() {
+  cat <<EOF
+Usage: scripts/build_docs.sh [current|eol|<distro>...] [--redirects]
+
+  (no args)    Build current and EOL distributions, then write version-less
+               redirects to ${REDIRECT_TARGET}.
+  current      Build current distributions: ${CURRENT_DISTROS[*]}
+  eol          Build end-of-life distributions: ${EOL_DISTROS[*]}
+  <distro>     Build one distribution that has a <distro>.repos file.
+  --redirects  Write version-less HTML redirects to ${REDIRECT_TARGET}.
+               Alone, only the redirects are written (the target build must
+               already exist under _build/html/${REDIRECT_TARGET}).
+EOF
+}
 
 # Relative URL from _build/html/<relpath> to _build/html/<target>/<relpath>
 redirect_url_to_versioned() {
@@ -39,9 +62,14 @@ clean_subrepos() {
 
 build_one() {
   local distro="$1"
+  if [[ ! -f "${distro}.repos" ]]; then
+    echo "error: no ${distro}.repos for distribution '${distro}'" >&2
+    exit 1
+  fi
   export ROS_DISTRO="$distro"
   echo -e "\n\n====== Building documentation for ROS 2 distro: ${distro} ======\n"
   clean_subrepos
+  mkdir -p doc
   vcs import --input "${distro}.repos" doc
   sphinx-build \
     -d "${ROOT}/_build/doctrees/${distro}" \
@@ -80,13 +108,41 @@ EOF
   done < <(find "$src" -name '*.html' -print0)
 }
 
+write_redirects=false
+distros=()
+
 if [[ $# -eq 0 ]]; then
-  for d in "${DISTROS[@]}"; do
-    build_one "$d"
-  done
-  write_versionless_redirects "$REDIRECT_TARGET"
+  distros=("${CURRENT_DISTROS[@]}" "${EOL_DISTROS[@]}")
+  write_redirects=true
 else
-  for d in "$@"; do
+  for arg in "$@"; do
+    case "$arg" in
+      -h|--help)
+        usage
+        exit 0
+        ;;
+      --redirects)
+        write_redirects=true
+        ;;
+      current)
+        distros+=("${CURRENT_DISTROS[@]}")
+        ;;
+      eol)
+        distros+=("${EOL_DISTROS[@]}")
+        ;;
+      *)
+        distros+=("$arg")
+        ;;
+    esac
+  done
+fi
+
+if [[ ${#distros[@]} -gt 0 ]]; then
+  for d in "${distros[@]}"; do
     build_one "$d"
   done
+fi
+
+if [[ "$write_redirects" == true ]]; then
+  write_versionless_redirects "$REDIRECT_TARGET"
 fi
