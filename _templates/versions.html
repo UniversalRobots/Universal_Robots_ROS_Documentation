@@ -1,7 +1,7 @@
 {# Read the Docs injects a version menu when READTHEDOCS is set; for GitHub Pages
-   and local multi-distro builds we show the same UI when ``versions`` is set in
-   html-page-context (see conf.py). #}
-{% if versions %}
+   and local multi-distro builds we show the same UI when ``version_groups`` is
+   set in html-page-context (see conf.py). #}
+{% if version_groups %}
   <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="{{ _('Versions') }}">
     <span class="rst-current-version" data-toggle="rst-current-version">
       <span class="fa fa-book"> ROS 2</span>
@@ -9,12 +9,14 @@
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
-      <dl>
-        <dt>{{ _('Versions') }}</dt>
-        {% for label, url in versions %}
-          <dd><a href="{{ url }}">{{ label }}</a></dd>
-        {% endfor %}
-      </dl>
+      {% for group_label, group_versions in version_groups %}
+        <dl>
+          <dt>{{ group_label }}</dt>
+          {% for label, url in group_versions %}
+            <dd><a href="{{ url }}">{{ label }}</a></dd>
+          {% endfor %}
+        </dl>
+      {% endfor %}
     </div>
   </div>
 {% endif %}
