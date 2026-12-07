@@ -72,18 +72,21 @@ jobs:
   deploy:
     name: Deploy Pages
     needs: assemble
-    if: ${{ success() && github.event_name != 'pull_request' && !env.ACT }}
+    # env is not available in a job-level if. ACT is set by nektos/act and is checked per step.
+    if: ${{ success() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: read
     steps:
       - name: Download combined HTML documentation
+        if: ${{ !env.ACT }}
         uses: actions/download-artifact@v4
         with:
           name: documentation-html
           path: _build/html
       - name: Deploy Pages
+        if: ${{ !env.ACT }}
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
