@@ -131,7 +131,15 @@ as <code class="docutils literal notranslate"><span class="pre">CB_CI0</span></c
 <li><p>Digital outputs <code class="docutils literal notranslate"><span class="pre">T0_DO0</span></code>, <code class="docutils literal notranslate"><span class="pre">T0_DO1</span></code>.</p></li>
 <li><p>Analog inputs <code class="docutils literal notranslate"><span class="pre">T0_AI0</span></code>, <code class="docutils literal notranslate"><span class="pre">T0_AI1</span></code>.</p></li>
 <li><p>Tool power output <code class="docutils literal notranslate"><span class="pre">T0_V</span></code>: 0, 12 or 24 V.</p></li>
-<li><p>Library: <code class="docutils literal notranslate"><span class="pre">setToolVoltage()</span></code>, <code class="docutils literal notranslate"><span class="pre">RTDEWriter::sendToolDigitalOutput()</span></code> with pins 0-1.</p></li>
+<li><p>Library:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">setToolVoltage()</span></code> while a program is running.
+At startup, <code class="docutils literal notranslate"><span class="pre">ToolCommSetup::setToolVoltage()</span></code> writes <code class="docutils literal notranslate"><span class="pre">set_tool_voltage()</span></code> into
+the control program. If it has not been called, that line is left out and connector T0 stays
+unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RTDEWriter::sendToolDigitalOutput()</span></code> with pins 0-1.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="t1-smart-panel-pogo-pin-connector-g-series-only">
@@ -148,7 +156,9 @@ as <code class="docutils literal notranslate"><span class="pre">CB_CI0</span></c
 <h3>T2 – M8 Power 4-pin (g-Series only)<a class="headerlink" href="#t2-m8-power-4-pin-g-series-only" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Power output only, <code class="docutils literal notranslate"><span class="pre">T2_V</span></code>: 0, 24 or 48 V.</p></li>
-<li><p>Library: <code class="docutils literal notranslate"><span class="pre">setToolVoltageT2()</span></code>, requires PolyScope X 10.15.0 or later.</p></li>
+<li><p>Library: <code class="docutils literal notranslate"><span class="pre">setToolVoltageT2()</span></code> while a program is running. Requires PolyScope X 10.15.0 or later.
+At startup, <code class="docutils literal notranslate"><span class="pre">ToolCommSetup::setToolVoltageT2()</span></code> writes the voltage into the control program. If
+it has not been called, connector T2 stays unchanged.</p></li>
 </ul>
 </section>
 <section id="t3-industrial-ethernet-g-series-only">
@@ -258,16 +268,25 @@ on a CB7, which has none.</p></li>
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
-      <dl>
-        <dt>Versions</dt>
-        
-          <dd><a href="../../../../jazzy/doc/ur_client_library/doc/io_connectors.html">Jazzy</a></dd>
-        
-          <dd><a href="../../../../kilted/doc/ur_client_library/doc/io_connectors.html">Kilted</a></dd>
-        
-          <dd><a href="../../../../rolling/doc/ur_client_library/doc/io_connectors.html">Rolling</a></dd>
-        
-      </dl>
+      
+        <dl>
+          <dt>Current</dt>
+          
+            <dd><a href="../../../../jazzy/doc/ur_client_library/doc/io_connectors.html">Jazzy</a></dd>
+          
+            <dd><a href="../../../../lyrical/doc/ur_client_library/doc/io_connectors.html">Lyrical</a></dd>
+          
+            <dd><a href="../../../../rolling/doc/ur_client_library/doc/io_connectors.html">Rolling</a></dd>
+          
+        </dl>
+      
+        <dl>
+          <dt>End of Life</dt>
+          
+            <dd><a href="../../../../kilted/doc/ur_client_library/doc/io_connectors.html">Kilted</a></dd>
+          
+        </dl>
+      
     </div>
   </div>
 <script>

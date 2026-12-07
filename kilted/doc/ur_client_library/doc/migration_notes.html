@@ -101,8 +101,26 @@
              
   <section id="migration-notes">
 <h1>Migration notes<a class="headerlink" href="#migration-notes" title="Link to this heading"></a></h1>
-<p>This document contains notes on the migration of the ur_client_library between major versions.</p>
-<p>It contains only breaking changes.</p>
+<p>This document describes compatibility when upgrading the UR Client Library and lists breaking
+changes that may require migration.</p>
+<section id="compatibility-when-upgrading">
+<h2>Compatibility when upgrading<a class="headerlink" href="#compatibility-when-upgrading" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>C++ source API:</strong> The public API is intended to remain source-compatible within a major
+release series. An application using the public API should still build against a newer minor
+or patch release in that series.</p></li>
+<li><p><strong>C++ binary ABI:</strong> Binary compatibility is not guaranteed, even within a major release
+series. Rebuild and relink applications against the new library instead of replacing the
+library under an existing binary.</p></li>
+<li><p><strong>Robot software:</strong> Check <a class="reference internal" href="polyscope_compatibility.html"><span class="doc">PolyScope version compatibility</span></a> for supported PolyScope versions and
+feature-specific requirements. Library API compatibility does not imply that a feature is
+available on a given robot software version.</p></li>
+<li><p><strong>Custom URScript:</strong> The wire protocols for interfaces such as the Reverse Interface and the
+Trajectory Point Interface may change independently of the public C++ API. If your URScript
+talks directly to these interfaces, review the protocol changes below and update the script
+as needed when upgrading the library.</p></li>
+</ul>
+</section>
 <section id="migrating-from-1-x-x-to-2-x-x">
 <h2>Migrating from 1.x.x to 2.x.x<a class="headerlink" href="#migrating-from-1-x-x-to-2-x-x" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -145,6 +163,16 @@ script code supports motion IDs automatically.</p>
 will be ignored by older scripts and thus should be backwards-compatible.</p>
 </section>
 </section>
+<section id="startup-tool-voltage-in-2-18-0">
+<h2>Startup tool voltage in 2.18.0<a class="headerlink" href="#startup-tool-voltage-in-2-18-0" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ToolCommSetup::getToolVoltage()</span></code> is deprecated and will be removed in the future. It still returns
+<code class="docutils literal notranslate"><span class="pre">ToolVoltage</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">ToolVoltage::OFF</span></code> when <code class="docutils literal notranslate"><span class="pre">setToolVoltage()</span></code> has not been called.
+Use <code class="docutils literal notranslate"><span class="pre">getToolVoltageT0()</span></code>, which returns <code class="docutils literal notranslate"><span class="pre">std::optional&lt;ToolVoltage&gt;</span></code> and is empty in that case.
+<code class="docutils literal notranslate"><span class="pre">isToolVoltageSet()</span></code> reports the same distinction.</p>
+<p>The startup program calls <code class="docutils literal notranslate"><span class="pre">set_tool_voltage()</span></code> only when a T0 voltage has been set. It used to
+always contain <code class="docutils literal notranslate"><span class="pre">set_tool_voltage(0)</span></code> because the voltage defaulted to <code class="docutils literal notranslate"><span class="pre">ToolVoltage::OFF</span></code>. Call
+<code class="docutils literal notranslate"><span class="pre">setToolVoltage()</span></code> with the desired voltage, including <code class="docutils literal notranslate"><span class="pre">ToolVoltage::OFF</span></code>, to write that line.</p>
+</section>
 </section>
 
 
@@ -180,16 +208,25 @@ will be ignored by older scripts and thus should be backwards-compatible.</p>
       <span class="fa fa-caret-down"></span>
     </span>
     <div class="rst-other-versions">
-      <dl>
-        <dt>Versions</dt>
-        
-          <dd><a href="../../../../jazzy/doc/ur_client_library/doc/migration_notes.html">Jazzy</a></dd>
-        
-          <dd><a href="../../../../kilted/doc/ur_client_library/doc/migration_notes.html">Kilted</a></dd>
-        
-          <dd><a href="../../../../rolling/doc/ur_client_library/doc/migration_notes.html">Rolling</a></dd>
-        
-      </dl>
+      
+        <dl>
+          <dt>Current</dt>
+          
+            <dd><a href="../../../../jazzy/doc/ur_client_library/doc/migration_notes.html">Jazzy</a></dd>
+          
+            <dd><a href="../../../../lyrical/doc/ur_client_library/doc/migration_notes.html">Lyrical</a></dd>
+          
+            <dd><a href="../../../../rolling/doc/ur_client_library/doc/migration_notes.html">Rolling</a></dd>
+          
+        </dl>
+      
+        <dl>
+          <dt>End of Life</dt>
+          
+            <dd><a href="../../../../kilted/doc/ur_client_library/doc/migration_notes.html">Kilted</a></dd>
+          
+        </dl>
+      
     </div>
   </div>
 <script>
