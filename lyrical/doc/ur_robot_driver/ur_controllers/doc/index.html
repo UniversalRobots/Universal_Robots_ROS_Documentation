@@ -217,6 +217,9 @@ applies to velocity and acceleration tolerances.</p>
 <h4>Action interface / usage<a class="headerlink" href="#action-interface-usage" title="Link to this heading"></a></h4>
 <p>To use this controller, publish a goal to the <code class="docutils literal notranslate"><span class="pre">~/follow_joint_trajectory</span></code> action interface
 similar to the <a class="reference external" href="https://control.ros.org/master/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html">joint_trajectory_controller</a>.</p>
+<p>The trajectory’s <code class="docutils literal notranslate"><span class="pre">joint_names</span></code> have to contain every joint of the controller exactly once and no
+other joint. Goals with any other list of names will be rejected. The names can be in any order, but
+the values of each point have to be in the same order as the names.</p>
 <p>Currently, the controller doesn’t support replacing a running trajectory action. While a trajectory
 is being executed, goals will be rejected until the action has finished. If you want to replace it,
 first cancel the running action and then send a new one.</p>
